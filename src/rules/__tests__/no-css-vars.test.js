@@ -14,6 +14,19 @@ const ruleTester = new RuleTester({
 // report all strings that start with 'var(--color-'
 // autofix strings: 'var(--color-fg-default)' -> 'fg.default'
 
+{
+  /* <Button sx={{zIndex: 1, color: 'var(--color-fg-muted)'}}> */
+}
+
+{
+  /* <Box sx={{
+        '&:hover [data-component="copy-link"] button, &:focus [data-component="copy-link"] button': {
+          color: 'var(--color-accent-fg)',
+        },
+      }}
+></Box> */
+}
+
 ruleTester.run('no-deprecated-colors', rule, {
   valid: [`{color: 'text.primary'}`],
   invalid: [
